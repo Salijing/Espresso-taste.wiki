@@ -57,4 +57,4 @@ public class MainActivityTest {
 其中的After、before Test、timeout等等属性的使用和[JUnit](http://junit.org/junit4/)一致，以后有机会补充一点相关内容。
 
 ### 三、简单的测试
-    [NEXT](https://github.com/Salijing/Espresso-taste/wiki/Use-Espresso-:-step2)
+[NEXT](https://github.com/Salijing/Espresso-taste/wiki/Use-Espresso-:-step2)
