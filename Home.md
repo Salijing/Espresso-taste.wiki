@@ -4,12 +4,11 @@
 
 ### 1.使用前需要现在build.gradle进行相关配置
 
-`defaultConfig {
+<pre><code>defaultConfig {
          ...
          testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
          ...
-     }`
-***
+     }</pre></code>
 及
 
 `dependencies {
