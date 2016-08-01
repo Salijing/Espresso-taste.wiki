@@ -1,5 +1,3 @@
-# 关于AndroidJunitRunner-Espresso的简单使用
-
 ## 一、环境配置
 
 ### 1.使用前需要现在build.gradle进行相关配置
