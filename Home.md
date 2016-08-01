@@ -16,7 +16,7 @@
      androidTestCompile 'com.android.support:support-annotations:23.4.0'
      androidTestCompile 'com.android.support.test.espresso:espresso-core:2.2'
      ...
- }<pre><code>
+ }</pre></code>
 
 ### 二、创建测试文件
 1. 打开需要测试的组件文件右击创建测试文件
