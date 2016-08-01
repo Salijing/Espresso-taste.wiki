@@ -36,14 +36,11 @@
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
-</code></pre>
 import static org.junit.Assert.*;
 /**
 * Created by Chall Song on 2016/8/1.
  */
-<pre><code>
 public class MainActivityTest {
-
     @Before
     public void setUp() throws Exception {
 
