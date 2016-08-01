@@ -3,4 +3,5 @@ _**<table><tr><td>关键的，我们在使用Espresso对Android应用UI进行测
 
 ### 1. 测试Activity的类先继承`ActivityInstrumentationTestCase2<T>`
 > public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActivity> 
+
 其中 **T**指`MainActivity`，应为其为我们需要测试的Activity
