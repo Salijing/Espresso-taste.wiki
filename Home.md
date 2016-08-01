@@ -38,8 +38,8 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
-import static org.junit.Assert.*;
 </code></pre>
+import static org.junit.Assert.*;
 /**
 * Created by Chall Song on 2016/8/1.
  */
