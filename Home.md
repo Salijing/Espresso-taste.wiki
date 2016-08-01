@@ -40,9 +40,9 @@ import org.junit.Test;
 
 import static org.junit.Assert.*;
 
-/**
- * Created by Chall Song on 2016/8/1.
- */
+/\*\*
+ \* Created by Chall Song on 2016/8/1.
+ \*/
 
 <pre><code>public class MainActivityTest {
 
