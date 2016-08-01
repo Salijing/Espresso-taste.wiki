@@ -1,14 +1,16 @@
-### 关于AndroidJunitRunner-Espresso的简单使用
+# 关于AndroidJunitRunner-Espresso的简单使用
 
 ## 一、环境配置
 
-# 1.使用前需要现在build.gradle进行相关配置
+### 1.使用前需要现在build.gradle进行相关配置
 `defaultConfig {
          ...
          testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
          ...
      }`
+
 及
+
 `dependencies {
      ...
      androidTestCompile 'com.android.support.test:runner:0.3'
@@ -19,7 +21,7 @@
  }`
 
 
-# 二、创建测试文件
+### 二、创建测试文件
 1. 打开需要测试的组件文件右击创建测试文件
 ![创建文件](https://github.com/Salijing/Espresso-taste/blob/master/images/createTestFile.png)
 
@@ -33,6 +35,7 @@
 ![选择目录](https://github.com/Salijing/Espresso-taste/blob/master/images/local2.png)
 
 5. 至此生成了测试文件
+
 `package dev.chall.androidjunitrunnerdemo.component.activity;
 
 import org.junit.After;
@@ -41,9 +44,10 @@ import org.junit.Test;
 
 import static org.junit.Assert.*;
 
-/**
- * Created by Chall Song on 2016/8/1.
- */
+> /**
+>  * Created by Chall Song on 2016/8/1.
+>  */
+
 public class MainActivityTest {
 
     @Before
@@ -66,7 +70,8 @@ public class MainActivityTest {
 
     }
 }`
+
 其中的After、before Test、timeout等等属性的使用和[JUnit](http://junit.org/junit4/)一致，以后有机会补充一点相关内容。
 
-# 三、简单的测试
+### 三、简单的测试
 
