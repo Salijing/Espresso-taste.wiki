@@ -43,22 +43,15 @@ import static org.junit.Assert.*;
 public class MainActivityTest {
     @Before
     public void setUp() throws Exception {
-
     }
-
     @After
     public void tearDown() throws Exception {
-
     }
-
     @Test
     public void testSetContent() throws Exception {
-
     }
-
     @Test
     public void testInputText() throws Exception {
-
     }
 }</code></pre>
 其中的After、before Test、timeout等等属性的使用和[JUnit](http://junit.org/junit4/)一致，以后有机会补充一点相关内容。
