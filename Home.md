@@ -7,7 +7,7 @@
          ...
          testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
          ...
-     }</pre></code>
+     }</code></pre>
 及
 <pre><code>dependencies {
      ...
@@ -16,7 +16,7 @@
      androidTestCompile 'com.android.support:support-annotations:23.4.0'
      androidTestCompile 'com.android.support.test.espresso:espresso-core:2.2'
      ...
- }</pre></code>
+ }</code></pre>
 
 ### 二、创建测试文件
 1. 打开需要测试的组件文件右击创建测试文件
@@ -32,8 +32,7 @@
 ![选择目录](https://github.com/Salijing/Espresso-taste/blob/master/images/local2.png)
 
 5. 至此生成了测试文件
-
-`package dev.chall.androidjunitrunnerdemo.component.activity;
+<pre><code>package dev.chall.androidjunitrunnerdemo.component.activity;
 
 import org.junit.After;
 import org.junit.Before;
@@ -66,8 +65,7 @@ public class MainActivityTest {
     public void testInputText() throws Exception {
 
     }
-}`
-***
+}</code></pre>
 其中的After、before Test、timeout等等属性的使用和[JUnit](http://junit.org/junit4/)一致，以后有机会补充一点相关内容。
 
 ### 三、简单的测试
