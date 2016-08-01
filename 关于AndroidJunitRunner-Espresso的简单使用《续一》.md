@@ -23,12 +23,29 @@
     }</code></pre>
 * 获取实例里的值。并使用JUnit(其他的Runner也可以的)测试
 <pre><code>TextView titleTextView = (TextView) mMainActivity.findViewById(R.id.content_textview);
+//测试titleTextView的值是否为"Hello World!"
    assertThat("显示不与目标一致", titleTextView.getText().toString(), equalTo("Hello World!"));</code></pre>
 `assertThat`属JUnit方法,参数：不匹配提示，测试值，测试规则。
 
 ps：其实UI的测试，不一定是对源文件相关的方法进行测试，可能需要模拟一些界面动作，所以不必在创建测试文件时将所属的方法都勾选上。对于界面的模拟，就是接下来要讲的`Espresso`。
 
-_示例_
+### 3. 我们来运行
+* 在所要测试的用例上（方式还JUnit对Java源的测试使用类似，也可以单测试文件，多测试文件一同测试）右击选择`Run 'testOnCreate()'`即可
+![准备运行用例](https://github.com/Salijing/Espresso-taste/blob/master/images/preTest.png)
+
+* 选择运行用例的设备（测UI，肯定要有设备显示的嘛，不然就和java测试木多少区别了）
+![选择运行用例设备](https://github.com/Salijing/Espresso-taste/blob/master/images/preTestDevice.png)
+
+* 查看结果
+因为titleTextView的值不等于"Hello World!"，测试失败
+![用例运行结果](https://github.com/Salijing/Espresso-taste/blob/master/images/postTest.png)
+标记1：提示 testOnCreate用例测试失败（红为失败，绿为通过）<br>
+标记2：提示 通过和失败的个数<br>
+标记3：提示 失败用例个数及用时<br>
+标记4：提示 错误原因及我们定义的提示等信息
+
+
+### 4. 看下示例
 <pre><code>
 public class MainActivityTest extends ActivityInstrumentationTestCase2<MainActivity> {
 
