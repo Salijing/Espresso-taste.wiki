@@ -3,11 +3,16 @@
 ## 一、环境配置
 
 ### 1.使用前需要现在build.gradle进行相关配置
-`defaultConfig {`
-         `...`
-         `testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"`
-         `...`
-     `}`
+`defaultConfig {
+***
+         ...
+***
+         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+***
+         ...
+***
+     }
+***
 及
 
 dependencies {
@@ -72,4 +77,3 @@ public class MainActivityTest {
 其中的After、before Test、timeout等等属性的使用和[JUnit](http://junit.org/junit4/)一致，以后有机会补充一点相关内容。
 
 ### 三、简单的测试
-
