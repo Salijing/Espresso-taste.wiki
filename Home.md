@@ -3,21 +3,21 @@
 ## 一、环境配置
 
 ### 1.使用前需要现在build.gradle进行相关配置
-> defaultConfig {
->          ...
->          testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
->          ...
->      }
+`defaultConfig {`
+         `...`
+         `testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"`
+         `...`
+     `}`
 及
 
-> dependencies {
->      ...
->      androidTestCompile 'com.android.support.test:runner:0.3'
->      androidTestCompile 'com.android.support.test:rules:0.3'
->      androidTestCompile 'com.android.support:support-annotations:23.4.0'
->      androidTestCompile 'com.android.support.test.espresso:espresso-core:2.2'
->      ...
->  }
+dependencies {
+     ...
+     androidTestCompile 'com.android.support.test:runner:0.3'
+     androidTestCompile 'com.android.support.test:rules:0.3'
+     androidTestCompile 'com.android.support:support-annotations:23.4.0'
+     androidTestCompile 'com.android.support.test.espresso:espresso-core:2.2'
+     ...
+ }
 
 
 ### 二、创建测试文件
@@ -34,40 +34,40 @@
 ![选择目录](https://github.com/Salijing/Espresso-taste/blob/master/images/local2.png)
 
 5. 至此生成了测试文件
-> package dev.chall.androidjunitrunnerdemo.component.activity;
+package dev.chall.androidjunitrunnerdemo.component.activity;
 
-> import org.junit.After;
-> import org.junit.Before;
-> import org.junit.Test;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
 
-> import static org.junit.Assert.*;
+import static org.junit.Assert.*;
 
-> /**
->  * Created by Chall Song on 2016/8/1.
->  */
+/**
+ * Created by Chall Song on 2016/8/1.
+ */
 
-> public class MainActivityTest {
+public class MainActivityTest {
 
->     @Before
->     public void setUp() throws Exception {
+    @Before
+    public void setUp() throws Exception {
 
->     }
+    }
 
->     @After
->     public void tearDown() throws Exception {
+    @After
+    public void tearDown() throws Exception {
 
->     }
+    }
 
->     @Test
->     public void testSetContent() throws Exception {
+    @Test
+    public void testSetContent() throws Exception {
 
->     }
+    }
 
->     @Test
->     public void testInputText() throws Exception {
+    @Test
+    public void testInputText() throws Exception {
 
->     }
-> }
+    }
+}
 
 其中的After、before Test、timeout等等属性的使用和[JUnit](http://junit.org/junit4/)一致，以后有机会补充一点相关内容。
 
