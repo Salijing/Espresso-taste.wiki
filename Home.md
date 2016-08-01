@@ -33,10 +33,13 @@
 
 5. 至此生成了测试文件
 <pre><code>package dev.chall.androidjunitrunnerdemo.component.activity;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+
 import static org.junit.Assert.*;
+
 /**
 \* Created by Chall Song on 2016/8/1.
  */
