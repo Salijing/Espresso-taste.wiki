@@ -3,24 +3,20 @@
 ## 一、环境配置
 
 ### 1.使用前需要现在build.gradle进行相关配置
-
 <pre><code>defaultConfig {
          ...
          testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
          ...
      }</pre></code>
 及
-
-`dependencies {
+<pre><code>dependencies {
      ...
      androidTestCompile 'com.android.support.test:runner:0.3'
      androidTestCompile 'com.android.support.test:rules:0.3'
      androidTestCompile 'com.android.support:support-annotations:23.4.0'
      androidTestCompile 'com.android.support.test.espresso:espresso-core:2.2'
      ...
- }`
-***
-
+ }<pre><code>
 
 ### 二、创建测试文件
 1. 打开需要测试的组件文件右击创建测试文件
