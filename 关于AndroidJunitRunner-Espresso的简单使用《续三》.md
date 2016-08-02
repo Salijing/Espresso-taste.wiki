@@ -36,16 +36,38 @@
 
 ### 5. 流程其他操作的简单介绍
 
-####寻觅者
-* onView 通过界面元素属性寻找
-* onData 通过数据寻找
+这部分就设计JUnit的使用了。另外一个小技巧：导入相关包时采用静态导入static
+<pre><code>import static android.support.test.espresso.Espresso.onData;
+import static android.support.test.espresso.Espresso.onView;
+import static android.support.test.espresso.Espresso.setFailureHandler;
+import static android.support.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static org.hamcrest.core.AllOf.allOf;</code></pre>
+在代码中就可以直接使用onView等了，好了，我们继续:D
 
-####匹配工厂
-* 
-* 
-* 
-* 
-* 
-* 
-* 
-* 
+####a)寻觅者 Espresso 
+* `onView(final Matcher<View> viewMatcher)` 通过界面元素属性寻找
+* `onData(Matcher<? extends Object> dataMatcher)` 通过数据寻找
+
+####b)匹配工厂 ViewMatchers 
+
+规则可以嵌套，也可以多个（allOf），可以任选其一（anyOf）等等，
+
+* `withText(-)` 匹配id或string
+* `withClassName(final Matcher<String> classNameMatcher)` 匹配类名
+* `withHint(-)` 匹配 默认hint值 或 匹配规则
+* `withChild(final Matcher<View> childMatcher)` 匹配子View
+* `hasFocus()` 是否获取焦点
+* `isChecked()` 是否选中
+* `isClickable()` 是否可点击
+* `isDisplayed()` 是否展示
+
+...
+
+####c)打手 ViewActions 
+上面说了，不在再说了
+
+####d)检验员 ViewAssertions 
+检验员其实最主要是依赖工具，工具是啥？规则工厂`ViewMatchers`嘛。不过他也是要简单介绍下，毕竟都是有身份证的。
+* `doesNotExist()` 确认是否存在规则的
+* `matches(final Matcher<? super View> viewMatcher)` 规则的匹配，**这个是重头哦**
+* `selectedDescendantsMatch(final Matcher<View> selector, final Matcher<View> matcher)` 没用完后在使用规则matcher进行匹配则匹配，筛选完后在使用规则`matcher`进行匹配
