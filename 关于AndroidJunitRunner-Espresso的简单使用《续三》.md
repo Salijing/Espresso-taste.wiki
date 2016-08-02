@@ -1,4 +1,4 @@
-## 四、使用Espresso
+## 四、简单的使用Espresso
 -------
 接着上文继续哈[关于AndroidJunitRunner-Espresso的简单使用《续二》](https://github.com/Salijing/Espresso-taste/wiki/%E5%85%B3%E4%BA%8EAndroidJunitRunner-Espresso%E7%9A%84%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E3%80%8A%E7%BB%AD%E4%BA%8C%E3%80%8B)
 
