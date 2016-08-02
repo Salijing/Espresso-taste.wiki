@@ -71,3 +71,7 @@ import static org.hamcrest.core.AllOf.allOf;</code></pre>
 * `doesNotExist()` 确认是否存在规则的
 * `matches(final Matcher<? super View> viewMatcher)` 规则的匹配，**这个是重头哦**
 * `selectedDescendantsMatch(final Matcher<View> selector, final Matcher<View> matcher)` 没用完后在使用规则matcher进行匹配则匹配，筛选完后在使用规则`matcher`进行匹配
+
+基本上也就这么多了，明天有时间再继续
+===============
+[关于AndroidJunitRunner Espresso的简单使用《续四》](https://github.com/Salijing/Espresso-taste/wiki/%E5%85%B3%E4%BA%8EAndroidJunitRunner-Espresso%E7%9A%84%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E3%80%8A%E7%BB%AD%E5%9B%9B%E3%80%8B)
