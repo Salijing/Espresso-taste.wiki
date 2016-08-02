@@ -55,3 +55,7 @@ Espresso的测试流程可以描述为：**元素、动作、结果**
 解释：**寻觅者**`Espresso.onView`通过**匹配工厂**`ViewMatchers.withId`生成id为R.id.test_click的规则进行寻找满足的元素，通过**打手**执行（`perform`）点击`click`动作。接下来寻找id为R.id.content_edittext的元素，检验（check）**检验员**的要求（matches）的规则（withText）：是否显示的文字为"ABCD"。
 
 _手头上有点事，先去忙算了，之后闲下来再继续写~遁~_
+
+============================================================
+终于有时间了，另开一排了吧，懒得接着写了
+[关于AndroidJunitRunner-Espresso的简单使用《续三》](https://github.com/Salijing/Espresso-taste/wiki/%E5%85%B3%E4%BA%8EAndroidJunitRunner-Espresso%E7%9A%84%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E3%80%8A%E7%BB%AD%E4%B8%89%E3%80%8B)
