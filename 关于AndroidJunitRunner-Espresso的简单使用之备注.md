@@ -19,3 +19,16 @@ androidTestCompile('com.android.support.test:runner:0.3') {exclude group: 'com.a
 ![activityNotStart](https://github.com/Salijing/Espresso-taste/blob/master/images/activityNotStart.png)
 
 ##4. 关于IdleResource的注册位置问题
+
+这点我之前尝试早@Test中进行使用，结果桑心，等待超时↓
+![idleResourceinTest](https://github.com/Salijing/Espresso-taste/blob/master/images/idleResourceinTest.png)
+
+后来看到了这个，释然了
+<pre><code>Here’s what you need to do:
+
+Implement the IdlingResource interface and expose it to your test.
+Register one or more of your IdlingResource(s) with Espresso by calling Espresso.registerIdlingResource in test setup.
+</code></pre>
+看到没，只能在setup里(@Before).
+
+<table><tr><td> 待续...2016/8/3 21:43 下班咯</td></tr></table>
