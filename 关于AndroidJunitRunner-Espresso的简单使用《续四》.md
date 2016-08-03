@@ -5,7 +5,7 @@
 发明者之伟大，惊雷霹雳，`onData`应运而生，_Creates an DataInteraction for a data object displayed by the application. Use this method to load (into the view hierarchy) items from AdapterView widgets (e.g. ListView)_.说白了就是通过匹配工厂生成对于元素中的数据匹配的规则去寻觅元素。
 
 ###2. 简单介绍
-####a)常用的寻觅者简单对比
+####a) 常用的寻觅者简单对比
 <pre><code> /**
    * Creates an {@link DataInteraction} for a data object displayed by the application. Use this
    * method to load (into the view hierarchy) items from AdapterView widgets (e.g. ListView).
@@ -40,4 +40,52 @@
 |匹配规则| `used to select the view`  针对UI属性的规则    |    `a matcher used to find the data object`  针对数据的规则 |
 |规则|`withText`、`withId`等等，[之前说过，略](https://github.com/Salijing/Espresso-taste/wiki/%E5%85%B3%E4%BA%8EAndroidJunitRunner-Espresso%E7%9A%84%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E3%80%8A%E7%BB%AD%E4%B8%89%E3%80%8B)|instanceOf、BoundedMatcher等等（接下来进行介绍）|
 
- 
+####b) onData的亲密战友
+* `Matcher<T> instanceOf(Class<?> type)`
+
+Creates a matcher that matches when the examined object is an instance of the specified  匹配Adapter的源数据是否是所指类的对象
+
+* `BoundedMatcher<T, S extends T>`
+
+一般的使用即
+<pre><code>new BoundedMatcher<T, S extends T>(S.class)
+
+            @Override
+            public void describeTo(Description description) {
+
+            }
+
+            @Override
+            protected boolean matchesSafely(S item) {
+                return false;
+            }
+        }</code></pre>
+文档说明：_Some matcher sugar that lets you create a matcher for a given type, but only process items of a specific subtype of that matcher._ 创建一个刷选数据源匹配T后还匹配S的规则。
+
+使用`BoundedMatcher`作为规则时，筛选出的UI元素的源数据会传递到`matchesSafely`中作为入参，进行进一步处理。通过规则返回true；反之，返回false。
+
+###2. 简单使用
+说了半天，口水都干了，我们来看看实例吧。↓↓↓↓↓↓
+<pre><code> @Test
+    public void testList() {
+        onData(allOf(instanceOf(AListBean.class), getAMatcher("1111111111111")));
+    }
+
+    private Matcher<Object> getAMatcher(final String phone) {
+
+        return new BoundedMatcher<Object, AListBean>(AListBean.class) {
+            @Override
+            public void describeTo(Description description) {
+//描述
+            }
+
+            @Override
+            protected boolean matchesSafely(AListBean item) {
+                return item != null && item.getPhone().equals(phone);
+            }
+        };
+    }</code></pre> 
+
+使用`onData`作为**寻觅者**，寻觅的**规则**为同时满足`instanceOf`和自定义Matcher：源数据为AListBean且符合“1111111111111”。这里`BoundedMatcher`第一筛选直接用Object（java中的主啊）就OK了，也可以细化，筛选完成后进行`matchesSafely`进行匹配。
+
+就这样简单(●⌒◡⌒●)！
