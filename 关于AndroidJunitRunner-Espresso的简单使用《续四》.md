@@ -1,4 +1,4 @@
-## 五、使用Espresso对List的处理
+## 五、使用Espresso对使用AdapterView控件元素的处理
 在此之前我们已经反复的说过**Espresso寻觅者**的寻觅方法之一：`onView`。接下来我们就讲讲另一个也相当常用的方法`onData`的使用。
 ###1. 为什么要使用？
 对于`onView`主要是根据UI元素的特殊属性通过规则工厂来匹配寻觅的。当面对一大堆拥有相同属性的UI元素，例如ListView等，这种方法就乏善可陈了。
@@ -64,7 +64,7 @@ Creates a matcher that matches when the examined object is an instance of the sp
 
 使用`BoundedMatcher`作为规则时，筛选出的UI元素的源数据会传递到`matchesSafely`中作为入参，进行进一步处理。通过规则返回true；反之，返回false。
 
-###2. 简单使用
+###3. 简单使用
 说了半天，口水都干了，我们来看看实例吧。↓↓↓↓↓↓
 <pre><code> @Test
     public void testList() {
@@ -88,4 +88,17 @@ Creates a matcher that matches when the examined object is an instance of the sp
 
 使用`onData`作为**寻觅者**，寻觅的**规则**为同时满足`instanceOf`和自定义Matcher：源数据为AListBean且符合“1111111111111”。这里`BoundedMatcher`第一筛选直接用Object（java中的主啊）就OK了，也可以细化，筛选完成后进行`matchesSafely`进行匹配。
 
-就这样简单(●⌒◡⌒●)！
+就这样简单(●⌒◡⌒●)！但是还没有结束，还有些补充的，那些喜欢写博客的大神啊，你们是多蛋疼啊└(T_T;)┘。
+
+###4. 两种常用的筛选
+经过上面的叙述，有没考虑过，如果数据重复，咋整？接下来就是来解决这个问题（ps:onView也会有这个问题，怎么办？慢慢用规则去筛呗(⌒▽⌒)）
+####a) DataInteraction inAdapterView(Matcher<View> adapterMatcher)
+_Selects a particular adapter view to operate on, by default we operate on any adapter view on the screen._从界面上筛选出满足规则的`Adapter`返回`DataInteraction`.一般我是使用`withId（int id）`，id传入对应View的布局id，比如ListView的id等。这样就可以针对特定的控件（ListView，GridView，Spinner等）来个筛选。
+####b) DataInteraction atPosition(Integer atPosition)
+_Selects the view which matches the nth position on the adapter based on the data matcher._从一下筛选出的数据里选第atPosition的数据元素。
+
+也简单的看个例子吧↓↓↓↓↓↓
+<pre><code>
+        onData(allOf(instanceOf(AListBean.class), getAMatcher("1826262626262"))).
+                inAdapterView(ViewMatchers.withId(R.id.list_1)).atPosition(2);</code></pre>
+自己理解下吧。
