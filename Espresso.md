@@ -1,0 +1,1 @@
+“Espresso”是意大利语，是与咖啡相关的单词，有on the spur of the moment与“for you”（立即为您现煮）的意思。也许，翻译成“意式浓缩咖啡”并不见得合适。以上是渣度的介绍。而我们要说的[Espresso](https://code.google.com/p/android-test-kit/wiki/Espresso)是Google开源的一种Android自动化测试框架。
