@@ -35,7 +35,7 @@ Espresso的测试流程可以描述为：**元素、动作、结果**
     public void setUp() throws Exception {
         //处理需要初始处理的事务
 }</code></pre>
-更正<2016/8/3 21:10>:这里必须要调，详见[关于AndroidJunitRunner-Espresso的简单使用之备注](https://github.com/Salijing/Espresso-taste/wiki/%E5%85%B3%E4%BA%8EAndroidJunitRunner-Espresso%E7%9A%84%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E4%B9%8B%E5%A4%87%E6%B3%A8)第三项
+**更正**<2016/8/3 21:10>:这里必须要调，详见[关于AndroidJunitRunner-Espresso的简单使用之备注](https://github.com/Salijing/Espresso-taste/wiki/%E5%85%B3%E4%BA%8EAndroidJunitRunner-Espresso%E7%9A%84%E7%AE%80%E5%8D%95%E4%BD%BF%E7%94%A8%E4%B9%8B%E5%A4%87%E6%B3%A8)第三项
         
 ####b) 测试-@Test
 还记得吧，**元素-动作-结果**
