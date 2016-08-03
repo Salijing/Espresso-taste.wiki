@@ -95,10 +95,15 @@ _if resource is currently idle. Espresso will <b>always</b> call this method fro
 注册回调，注意回调需要早`isIdleNow()` return true之前调用哦
 
 #####Ⅲ 简单使用
-<pre><code> @Before
+<pre><code> 
+private TestIdlingResource testIdlingResource；
+private Avtivity mMainActivity;
+
+@Before
 public void setUp() throws Exception {
     mMainActivity = getActivity();
-    registerIdlingResources(new TestIdlingResource(mMainActivity));
+    testIdlingResource = new TestIdlingResource(mMainActivity);
+    registerIdlingResources(testIdlingResource);
 }
 ...
 @Test
@@ -134,10 +139,15 @@ private class TestIdlingResource implements IdlingResource {
             this.callback = callback;
         }
     }
-</code></pre>
-以上当开始测试_**testView**_时，只有TestIdlingResource中isIdleNow返回true时才会触发方法中的测试。
 
-而返回true的条件可以是我们在运行测试用例（这时会打开app界面）后等待返回true（这是停留在界面，且界面可以操作）时，在界面上点击按钮引发返回true，也可以是应用的Application运行时发送广播处理相关操作后触发isIdleNow的条件完成，返回true，从而进行下一步测试。**一切触发因地适宜去改变返回true的条件就行**。ps：isIdleNow是定时轮询的，测试时不需要额外的操作。就到这吧！
+@After
+public void testAfter() {
+    unregisterIdlingResources(testIdlingResource);
+}
+</code></pre>
+以上当开始测试_**testView**_时，只有`TestIdlingResource`中`isIdleNow()`返回true时才会触发方法中的测试。注意`@After`结束测试后要取消注册哦。
+
+而返回true的条件可以是我们在运行测试用例（这时会打开app界面）后等待返回true（这是停留在界面，且界面可以操作）时，在界面上点击按钮引发返回true，也可以是应用的Application运行时发送广播处理相关操作后触发`isIdleNow()`的条件完成，返回true，从而进行下一步测试。**一切触发因地适宜去改变返回true的条件就行**。ps：`isIdleNow()`是定时轮询的，测试时不需要额外的操作。就到这吧！
 
 ###3. 延伸 
 其实不用我说大家也知道Espresso还有其他的很多牛牛的方法Σ(●ﾟдﾟ●)，能力有限，精力有限，时间有限，如果以后用到再来续下去。
