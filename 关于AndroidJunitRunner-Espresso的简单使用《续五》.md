@@ -31,6 +31,7 @@ _Handles failures that happen during test execution._处理测试过程发生的
 <pre><code>
 @Before
 public void setUp() throws Exception {
+        mMainActivity = getActivity();
         //分配异常处理者
         setFailureHandler(new CustomFailureHandler(mMainActivity));
 }
@@ -96,6 +97,7 @@ _if resource is currently idle. Espresso will <b>always</b> call this method fro
 #####Ⅲ 简单使用
 <pre><code> @Before
 public void setUp() throws Exception {
+    mMainActivity = getActivity();
     registerIdlingResources(new TestIdlingResource(mMainActivity));
 }
 ...
@@ -139,4 +141,3 @@ private class TestIdlingResource implements IdlingResource {
 
 ###3. 延伸 
 其实不用我说大家也知道Espresso还有其他的很多牛牛的方法Σ(●ﾟдﾟ●)，能力有限，精力有限，时间有限，如果以后用到再来续下去。
-
